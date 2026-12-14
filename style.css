@@ -1,0 +1,394 @@
+/* ---------- Reset & Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  line-height: 1.5;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* ---------- Focus rings (links + buttons) ---------- */
+a:focus,
+button:focus {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* ---------- Step 1: Header ---------- */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-icon {
+  width: 47px;
+  height: 47px;
+  background: linear-gradient(135deg, #ff7a3d, #ff5a1f);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 6px 14px rgba(255, 90, 31, 0.3);
+}
+.brand-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: #0f172a;
+}
+.brand-name span { color: #ff5a1f; }
+
+.nav-list { display: flex; gap: 58px; }
+.nav-list a {
+  position: relative;
+  font-weight: 600;
+  color: #475569;
+  padding: 6px 0;
+  transition: color 0.25s ease;
+}
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: #ff5a1f;
+  transition: width 0.25s ease;
+}
+.nav-list a:hover { color: #ff5a1f; }
+.nav-list a:hover::after { width: 100%; }
+
+.btn-login {
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  padding: 18px 28px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 40px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.25);
+  transition: all 0.25s ease;
+}
+.btn-login:hover { background: #1e293b; }
+.btn-login:active { transform: scale(0.97); }
+
+/* ---------- Step 2: Banner ---------- */
+.banner {
+  background:
+    radial-gradient(circle at 92% 25%, rgba(255, 90, 31, 0.45), transparent 28%),
+    linear-gradient(110deg, #1e1b4b 0%, #33102f 45%, #4a1c24 75%, #7c2d12 100%);
+  color: #fff;
+  text-align: center;
+  padding: 90px 20px 90px;
+}
+.banner-content {
+  max-width: 740px;
+  margin: 0 auto;
+  animation: fadeSlideUp 1s ease both;
+}
+.banner-tag {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 40px;
+  color: #fed7aa;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.banner h1 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 3.8rem;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+.banner h1::before {                       /* ::before decorative sparkle */
+  content: "✦";
+  color: #fbbf24;
+  font-size: 3.4rem;
+  margin-right: 14px;
+  vertical-align: middle;
+}
+.banner p {
+  font-size: 1.3rem;
+  line-height: 1.75;
+  color: #e2e8f0;
+  margin-bottom: 40px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: #ff6b35;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 22px 40px;
+  border-radius: 50px;
+  box-shadow: 0 12px 28px rgba(255, 107, 53, 0.4);
+  transition: all 0.25s ease;
+}
+.btn-primary:hover { background: #f4551d; transform: translateY(-2px); }
+.btn-primary:active { transform: scale(0.97); }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Step 3: Listing ---------- */
+.container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 90px 20px 100px;
+}
+
+.section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 50px;
+}
+.section-heading {
+  position: relative;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  letter-spacing: -0.03em;
+  padding-bottom: 18px;
+}
+.section-heading::first-letter {           /* ::first-letter */
+  font-size: 3.6rem;
+  color: #ff5a1f;
+}
+.section-heading::after {                  /* ::after underline bar */
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 95px; height: 5px;
+  background: #ff5a1f;
+  border-radius: 4px;
+}
+.section-note {
+  color: #475569;
+  font-size: 1.1rem;
+  padding-bottom: 14px;
+}
+
+.restaurant-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.restaurant-card {
+  width: calc((100% - 48px) / 3);
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: all 0.25s ease;
+  animation: cardEntrance 0.6s ease both;
+}
+.restaurant-card:nth-child(2) { animation-delay: 0.1s; }
+.restaurant-card:nth-child(3) { animation-delay: 0.2s; }
+.restaurant-card:nth-child(4) { animation-delay: 0.3s; }
+.restaurant-card:nth-child(5) { animation-delay: 0.4s; }
+.restaurant-card:nth-child(6) { animation-delay: 0.5s; }
+
+.restaurant-card:hover {                   /* :hover */
+  transform: translateY(-6px);
+  border-color: #ff5a1f;
+  box-shadow: 0 18px 40px rgba(255, 90, 31, 0.22);
+}
+
+.restaurant-card:nth-child(odd) {          /* :nth-child(odd) */
+  border-top: 5px solid #ff5a1f;
+}
+
+.restaurant-card:first-child {             /* :first-child = Featured */
+  border: 2px solid #f59e0b;
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.2);
+}
+.restaurant-card:first-child .card-image::after {
+  content: "★ FEATURED PARTNER";
+  position: absolute;
+  top: 16px; right: 16px;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 9px 14px;
+  border-radius: 30px;
+}
+
+.card-image { position: relative; }
+.card-image img {
+  width: 100%;
+  height: 256px;
+  object-fit: cover;
+}
+
+.offer-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: #ff4d1c;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  border-radius: 30px;
+}
+.offer-badge.green { background: #10b981; }
+
+.card-body { padding: 26px 26px 26px; }
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.card-title-row h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.rating {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #047857;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.rating i { color: #f59e0b; font-style: normal; }
+
+.category {
+  color: #64748b;
+  font-size: 1.05rem;
+  margin-bottom: 26px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 20px;
+  margin-bottom: 20px;
+  color: #475569;
+  font-weight: 600;
+}
+.time::before {
+  content: "🕒";
+  filter: grayscale(1);
+  margin-right: 8px;
+  font-size: 0.95rem;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.btn-menu {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #fff0ea;
+  color: #e8430f;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.restaurant-card:hover .btn-menu,
+.btn-menu:hover {
+  background: #ff5a1f;
+  color: #fff;
+}
+.btn-menu:active { transform: scale(0.97); }  /* :active */
+
+/* ---------- Step 5: Card entrance ---------- */
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #0f172a;
+  color: #94a3b8;
+  text-align: center;
+  padding: 70px 20px;
+}
+.site-footer h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.7rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.site-footer h4 span { color: #ff5a1f; }
+.site-footer p { font-size: 1.1rem; }
+
+/* ---------- Step 6: Responsive ---------- */
+/* Tablet: 2 cards per row */
+@media (max-width: 992px) {
+  .restaurant-card { width: calc((100% - 24px) / 2); }
+  .nav-list { gap: 28px; }
+  .banner h1 { font-size: 3rem; }
+}
+
+/* Mobile: 1 card per row */
+@media (max-width: 767px) {
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+  .restaurant-card { width: 100%; }
+  .banner { padding: 60px 20px; }
+  .banner h1 { font-size: 2.2rem; }
+  .banner h1::before { font-size: 2rem; }
+  .banner p { font-size: 1.05rem; }
+  .container { padding: 60px 20px; }
+  .section-heading { font-size: 2.1rem; }
+}
